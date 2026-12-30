@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ponto &amp; Papel — Serviços e Preços</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'whatsapp': '#15803D',
+            'on-whatsapp': '#FFFFFF',
+            'on-whatsapp-container': '#14532D',
+            'facade-normal': '#FAF3ED',
+            'facade-card': '#FFFFFF',
+            'facade-soft': '#F3E9E0',
+            'espresso': '#3B2316',
+            'espresso-muted': '#6B5346',
+            'espresso-border': '#DFD2C7',
+            'sage': '#4A784C',
+            'on-sage': '#FFFFFF',
+            'sage-tint': '#E3EFE3',
+            'on-sage-tint': '#1D3B1E',
+            'winter-ice': '#E6EEF9',
+            'winter-slate': '#3B568C',
+            'on-winter-slate': '#FFFFFF',
+            'winter-ribbon': '#B91C2E',
+            'on-winter-ribbon': '#FFFFFF',
+            'pascoa-bg': '#FDF4F5',
+            'pascoa-accent': '#7C3AED',
+            'on-pascoa-accent': '#FFFFFF',
+            'carnaval-bg': '#FEFCE8',
+            'carnaval-accent': '#B45309',
+            'on-carnaval-accent': '#FFFFFF',
+            'maes-bg': '#FDF2F4',
+            'maes-accent': '#9D174D',
+            'on-maes-accent': '#FFFFFF',
+            'criancas-bg': '#EFF6FF',
+            'criancas-accent': '#1D4ED8',
+            'on-criancas-accent': '#FFFFFF',
+            'aulas-bg': '#F0FDF4',
+            'aulas-accent': '#0F524C',
+            'on-aulas-accent': '#FFFFFF'
+          },
+          borderRadius: {
+            'sm': '2px',
+            'DEFAULT': '4px',
+            'md': '6px',
+            'lg': '8px',
+            'xl': '12px',
+            'full': '9999px'
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Raleway"', 'sans-serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'label': ['"Raleway"', 'sans-serif']
+          },
+          fontSize: {
+            'display-lg': ['54px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.35px', fontWeight: '600' }],
+            'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '600' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '500' }],
+            'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body id="page-body" class="min-h-screen bg-facade-normal text-espresso font-body pb-24 transition-colors duration-300">
+
+  <!-- Cabeçalho fixo alinhado ao grid desktop -->
+  <header id="main-header" class="sticky top-0 z-40 bg-facade-card border-b border-espresso-border">
+    <div class="max-w-6xl mx-auto px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="min-w-0 flex items-baseline gap-3">
+        <p class="font-display text-title-lg text-espresso leading-tight" data-design-text-token="title-lg">Ponto &amp; Papel</p>
+        <p class="font-body text-label-sm text-espresso-muted" data-design-text-token="label-sm">Papelaria &amp; Bordado Eletrônico</p>
+      </div>
+      <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-md">WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- Barra rápida de épocas do ano -->
+    <nav aria-label="Temas sazonais" class="border-t border-espresso-border bg-facade-soft">
+      <div id="theme-bar" class="max-w-6xl mx-auto px-4 md:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-theme="normal" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-sage text-on-sage transition-colors" data-design-text-token="label-sm">Normal</button>
+        <button type="button" data-theme="natal" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Natal</button>
+        <button type="button" data-theme="pascoa" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Páscoa</button>
+        <button type="button" data-theme="carnaval" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Carnaval</button>
+        <button type="button" data-theme="maes" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Dia das Mães</button>
+        <button type="button" data-theme="criancas" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Dia das Crianças</button>
+        <button type="button" data-theme="aulas" class="theme-btn shrink-0 px-3.5 py-1 rounded-full font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Volta às Aulas</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="w-full flex flex-col">
+
+    <!-- Abertura desktop com carrossel em tela cheia e texto sobreposto -->
+    <section id="hero-card" aria-roledescription="carrossel" aria-label="Destaques do estúdio" class="relative w-full overflow-hidden min-h-[340px] lg:min-h-[460px] flex items-end">
+      <div id="hero-slides" class="absolute inset-0">
+        <img id="hero-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrDuG7IqFUB8_CVVmTtwM2V0eiwtynZuNRdY1NyiOleLocKl5UTSwPYVxKxSjCiyZJXXlIZfiThoSalHNKb2GCk9wdGb79cwXLqvoc2EayM-t8cZiGMWDVucKHghGXq2rS6PNjmV8ZeKDvRsKdnynmVjGqdqLR_M7BWNgCANG8b4hR5WA0QX1RQzwkjVqucYP6t4lhGHuCaJUAmbCP6g_S2Qb_ZmuCTaFF16khgqKF13QiHolYQPF4qwLgc6WQ" alt="Mesa de papelaria e bordado eletrônico com amostras reais" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-500" data-stitch-original-src="721dad056ba9ceac===../../images/photo_hero_studio.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPrzJzf8X_BZpIkLmUwnSClH-vjY3eXi0lSK9YZNS2vCxY201k-GPQ-_ZyHMMKM1x1C8KjiOVNFstPBFIPS4OXyJLBzWbxOypYljdond_A_BKfbBchk0XxRtdxl3ouJB6YKVfP-90sE6WDpFT6ojgRFKsxSt0ZA2xK7VMim8wvKQWTCqhbT8mTqU6qY-9iOKVuRXMq3LEsVlAl6SKJVFVA7d8X1nYobzteg61WJ4tCokGePV_5rxDeiH2CTCG1UA" alt="Bordado eletrônico de nomes em toalhas e camisas" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" data-stitch-original-src="8aeee40c3bab6c4a===../../images/photo_bordado_toalha.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCavJHFzVnjpwyhNWioM_yhLMu-A-5YeRUN-fJtu2ipa3h6hw239HAcTjWGIBJp-T9dtsu2Dtl-b1-Y6K-Dn58FqoC1NiCQAejtaSdzb3Mbd8uKUcmR08gBeb40exMhJY1OakC0_KLf2txmO1dw8fbCPga4tR2REILHd9R5H0TcHwiAeZyns1Hr7vRpNjZk4jMDMOrSovpits1J-4vZ0O0SVE0N6nmFDHdhk0frYy6YrCWHD3yPF62cJKreJV-ipZY" alt="Impressão de fotos em papel fotográfico" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" data-stitch-original-src="d71735769fcb7b60===../../images/photo_impressao_fotos.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6YV2qE6QLhM7siiR7RfDa--Foggok9KQCouu_CkPolOPNXzQeS3oTaU2OqxyNscbC16u2LyIYTV_fJj4yS6vKZgi70fmkU7cwNsgmHMzCJ7uou3IsyplDXMMauFsnlispBMsKDB2ClfOhzoyhmTtG9oPPg2qJWnNE5I2cUcIAWUXOoI0EbPYYRN-TeYNgWmpXmQdjpk2wppkki7OAlGJvrVcpuYPUdROTLMaIPOUZi3RDE9_bK0DvvmObJYbgVYjEu8E" alt="Patches de bordado termocolante personalizados" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" data-stitch-original-src="dc815de9a44aff85===../../images/photo_patch_termocolante.jpg">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" aria-hidden="true"></div>
+
+      <!-- Setas do carrossel -->
+      <button type="button" id="carousel-prev" aria-label="Foto anterior" class="absolute left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/75 transition-colors">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+      </button>
+      <button type="button" id="carousel-next" aria-label="Próxima foto" class="absolute right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/75 transition-colors">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+      </button>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 lg:py-12 flex flex-col gap-3.5">
+        <div class="flex items-center justify-between gap-3">
+          <span id="season-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-sage text-on-sage font-label text-label-sm" data-design-text-token="label-sm">
+            Atendimento direto
+          </span>
+          <!-- Indicadores do carrossel -->
+          <div id="carousel-dots" class="flex items-center gap-1.5" role="tablist" aria-label="Selecionar foto">
+            <button type="button" data-slide="0" aria-label="Foto 1" aria-selected="true" class="carousel-dot w-5 h-1.5 rounded-full bg-white transition-colors"></button>
+            <button type="button" data-slide="1" aria-label="Foto 2" aria-selected="false" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-colors"></button>
+            <button type="button" data-slide="2" aria-label="Foto 3" aria-selected="false" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-colors"></button>
+            <button type="button" data-slide="3" aria-label="Foto 4" aria-selected="false" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-colors"></button>
+          </div>
+        </div>
+        <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-white text-balance max-w-3xl" data-design-text-token="display-lg">
+          Impressão e bordado com preço na hora.
+        </h1>
+        <p id="hero-subtitle" class="font-body text-body-lg text-white/90 text-pretty max-w-xl" data-design-text-token="body-lg">
+          Escolha o serviço abaixo e envie sua foto, arquivo ou nome direto pelo WhatsApp.
+        </p>
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-95 transition-opacity">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Chamar no WhatsApp agora</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Seção Principal: Serviços e Preços sobre imagens ocupando toda a área disponível -->
+    <section aria-labelledby="sec-precos" class="w-full flex flex-col">
+      <div class="max-w-6xl mx-auto w-full px-4 md:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 id="sec-precos" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-espresso" data-design-text-token="headline-lg">
+            Serviços e Preços
+          </h2>
+          <p class="font-body text-body-md text-espresso-muted" data-design-text-token="body-md">
+            Toque em Pedir para chamar direto no WhatsApp.
+          </p>
+        </div>
+
+        <!-- Filtro simples por categoria -->
+        <div class="flex items-center gap-2" role="tablist" aria-label="Filtrar serviços">
+          <button type="button" data-filter="todos" aria-selected="true" class="filter-btn px-3 py-1.5 rounded-lg font-label text-label-sm bg-espresso text-facade-card transition-colors" data-design-text-token="label-sm">Todos (6)</button>
+          <button type="button" data-filter="impressao" aria-selected="false" class="filter-btn px-3 py-1.5 rounded-lg font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Impressão</button>
+          <button type="button" data-filter="bordado" aria-selected="false" class="filter-btn px-3 py-1.5 rounded-lg font-label text-label-sm bg-facade-card text-espresso border border-espresso-border transition-colors" data-design-text-token="label-sm">Bordado</button>
+        </div>
+      </div>
+
+      <!-- Grade responsiva de fotos ocupando 100% da largura, sem moldura e sem espaços -->
+      <div id="services-grid" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 items-stretch">
+
+        <!-- 1. Impressão de Foto -->
+        <article data-category="impressao" class="service-card relative overflow-hidden min-h-[300px] lg:min-h-[360px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCavJHFzVnjpwyhNWioM_yhLMu-A-5YeRUN-fJtu2ipa3h6hw239HAcTjWGIBJp-T9dtsu2Dtl-b1-Y6K-Dn58FqoC1NiCQAejtaSdzb3Mbd8uKUcmR08gBeb40exMhJY1OakC0_KLf2txmO1dw8fbCPga4tR2REILHd9R5H0TcHwiAeZyns1Hr7vRpNjZk4jMDMOrSovpits1J-4vZ0O0SVE0N6nmFDHdhk0frYy6YrCWHD3yPF62cJKreJV-ipZY" alt="Impressão fotográfica em papel brilho e fosco" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="d71735769fcb7b60===../../images/photo_impressao_fotos.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-4 flex flex-col gap-3">
+            <div>
+              <h3 class="font-display text-headline-md text-white" data-design-text-token="headline-md">Impressão de Foto</h3>
+              <p class="font-body text-body-md text-white/90 text-pretty" data-design-text-token="body-md">
+                10×15 ou 15×21 em papel fotográfico alta definição.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-sm text-white/80" data-design-text-token="label-sm">A partir de</span>
+                <span class="font-title text-title-lg text-white tabular-nums" data-design-text-token="title-lg">R$ 3,50 <span class="font-body text-label-sm text-white/80">/un.</span></span>
+              </div>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20encomendar%20Impress%C3%A3o%20de%20Foto." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pedir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Impressão de Documento -->
+        <article data-category="impressao" class="service-card relative overflow-hidden min-h-[300px] lg:min-h-[360px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-I8b8doq7KDXSrjY_EySdt9da-ycHW6iGuubfRrwIICVnPoS1o9goOUbi4GdciBCReL5CUQBdoJnPu-h7-oY94OUR4vKTUDmFSaRdPLpSzFaaiha76D_THJ8yQFtcZgA4KDdGFtTmd1-lbWwspf1ASWT5X4Zj4Dt_ooAz0o0Ykjuk05BzLIPl_Z1egt6E6qijKX-h9IvMPf0xM1KWvdXoioOMaiKhXMW6YcQGnCexFeY1aOlWlPY6frYjCEDBL8r5" alt="Impressão de documentos coloridos e preto e branco" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="562b78c3dbae8bbb===../../images/photo_cartoes_livretos.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-4 flex flex-col gap-3">
+            <div>
+              <h3 class="font-display text-headline-md text-white" data-design-text-token="headline-md">Impressão de Documento</h3>
+              <p class="font-body text-body-md text-white/90 text-pretty" data-design-text-token="body-md">
+                PDF, boletos, apostilas e provas em sulfite 75g ou 90g.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-sm text-white/80" data-design-text-token="label-sm">P&amp;B / Colorida</span>
+                <span class="font-title text-title-lg text-white tabular-nums" data-design-text-token="title-lg">R$ 0,80 <span class="font-body text-label-sm text-white/80">/pág.</span></span>
+              </div>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Preciso%20imprimir%20documentos." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pedir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Livreto -->
+        <article data-category="impressao" class="service-card relative overflow-hidden min-h-[300px] lg:min-h-[360px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-I8b8doq7KDXSrjY_EySdt9da-ycHW6iGuubfRrwIICVnPoS1o9goOUbi4GdciBCReL5CUQBdoJnPu-h7-oY94OUR4vKTUDmFSaRdPLpSzFaaiha76D_THJ8yQFtcZgA4KDdGFtTmd1-lbWwspf1ASWT5X4Zj4Dt_ooAz0o0Ykjuk05BzLIPl_Z1egt6E6qijKX-h9IvMPf0xM1KWvdXoioOMaiKhXMW6YcQGnCexFeY1aOlWlPY6frYjCEDBL8r5" alt="Livreto grampeado com capa personalizada" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="562b78c3dbae8bbb===../../images/photo_cartoes_livretos.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-4 flex flex-col gap-3">
+            <div>
+              <h3 class="font-display text-headline-md text-white" data-design-text-token="headline-md">Livreto</h3>
+              <p class="font-body text-body-md text-white/90 text-pretty" data-design-text-token="body-md">
+                Catálogos, manuais e livrinhos dobrados com grampo central.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-sm text-white/80" data-design-text-token="label-sm">A partir de</span>
+                <span class="font-title text-title-lg text-white tabular-nums" data-design-text-token="title-lg">R$ 18,00 <span class="font-body text-label-sm text-white/80">/un.</span></span>
+              </div>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20Livreto." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pedir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Cartão de Visita (cantos arredondados) -->
+        <article data-category="impressao" class="service-card relative overflow-hidden min-h-[300px] lg:min-h-[360px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuG7IqFUB8_CVVmTtwM2V0eiwtynZuNRdY1NyiOleLocKl5UTSwPYVxKxSjCiyZJXXlIZfiThoSalHNKb2GCk9wdGb79cwXLqvoc2EayM-t8cZiGMWDVucKHghGXq2rS6PNjmV8ZeKDvRsKdnynmVjGqdqLR_M7BWNgCANG8b4hR5WA0QX1RQzwkjVqucYP6t4lhGHuCaJUAmbCP6g_S2Qb_ZmuCTaFF16khgqKF13QiHolYQPF4qwLgc6WQ" alt="Cartão de visita com cantos arredondados" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="721dad056ba9ceac===../../images/photo_hero_studio.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-4 flex flex-col gap-3">
+            <div>
+              <h3 class="font-display text-headline-md text-white" data-design-text-token="headline-md">Cartão de Visita</h3>
+              <p class="font-body text-body-md text-white/90 text-pretty" data-design-text-token="body-md">
+                Couche 300g com cantos arredondados e acabamento limpo.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-sm text-white/80" data-design-text-token="label-sm">Pacote 100 un.</span>
+                <span class="font-title text-title-lg text-white tabular-nums" data-design-text-token="title-lg">R$ 49,90</span>
+              </div>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20encomendar%20Cart%C3%A3o%20de%20Visita%20com%20cantos%20arredondados." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pedir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Bordado de Nomes em Toalhas e Camisas -->
+        <article data-category="bordado" class="service-card relative overflow-hidden min-h-[300px] lg:min-h-[360px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPrzJzf8X_BZpIkLmUwnSClH-vjY3eXi0lSK9YZNS2vCxY201k-GPQ-_ZyHMMKM1x1C8KjiOVNFstPBFIPS4OXyJLBzWbxOypYljdond_A_BKfbBchk0XxRtdxl3ouJB6YKVfP-90sE6WDpFT6ojgRFKsxSt0ZA2xK7VMim8wvKQWTCqhbT8mTqU6qY-9iOKVuRXMq3LEsVlAl6SKJVFVA7d8X1nYobzteg61WJ4tCokGePV_5rxDeiH2CTCG1UA" alt="Bordado eletrônico de nome em toalha e camisa" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="8aeee40c3bab6c4a===../../images/photo_bordado_toalha.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-4 flex flex-col gap-3">
+            <div>
+              <h3 class="font-display text-headline-md text-white" data-design-text-token="headline-md">Bordado de Nomes</h3>
+              <p class="font-body text-body-md text-white/90 text-pretty" data-design-text-token="body-md">
+                Personalização eletrônica em toalhas, uniformes e camisas.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-sm text-white/80" data-design-text-token="label-sm">Por peça</span>
+                <span class="font-title text-title-lg text-white tabular-nums" data-design-text-token="title-lg">R$ 22,00</span>
+              </div>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20bordar%20nome%20em%20toalha%20ou%20camisa." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pedir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Patch de Bordado Termocolante -->
+        <article data-category="bordado" class="service-card relative overflow-hidden min-h-[300px] lg:min-h-[360px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6YV2qE6QLhM7siiR7RfDa--Foggok9KQCouu_CkPolOPNXzQeS3oTaU2OqxyNscbC16u2LyIYTV_fJj4yS6vKZgi70fmkU7cwNsgmHMzCJ7uou3IsyplDXMMauFsnlispBMsKDB2ClfOhzoyhmTtG9oPPg2qJWnNE5I2cUcIAWUXOoI0EbPYYRN-TeYNgWmpXmQdjpk2wppkki7OAlGJvrVcpuYPUdROTLMaIPOUZi3RDE9_bK0DvvmObJYbgVYjEu8E" alt="Patch de bordado termocolante recortado" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="dc815de9a44aff85===../../images/photo_patch_termocolante.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-4 flex flex-col gap-3">
+            <div>
+              <h3 class="font-display text-headline-md text-white" data-design-text-token="headline-md">Patch Termocolante</h3>
+              <p class="font-body text-body-md text-white/90 text-pretty" data-design-text-token="body-md">
+                Brasões, logotipos e nomes prontos para aplicar com ferro.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-sm text-white/80" data-design-text-token="label-sm">A partir de</span>
+                <span class="font-title text-title-lg text-white tabular-nums" data-design-text-token="title-lg">R$ 16,00 <span class="font-body text-label-sm text-white/80">/un.</span></span>
+              </div>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20encomendar%20Patch%20de%20Bordado%20Termocolante." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pedir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Informações rápidas de atendimento -->
+    <section class="max-w-6xl mx-auto w-full px-4 md:px-8 pt-6">
+      <div class="bg-facade-card border border-espresso-border rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-sage shrink-0" aria-hidden="true">bolt</span>
+          <div>
+            <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Entrega rápida</p>
+            <p class="font-body text-label-sm text-espresso-muted" data-design-text-token="label-sm">Documentos no mesmo dia</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-sage shrink-0" aria-hidden="true">payments</span>
+          <div>
+            <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Pix ou Cartão</p>
+            <p class="font-body text-label-sm text-espresso-muted" data-design-text-token="label-sm">Pagamento na retirada</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-sage shrink-0" aria-hidden="true">storefront</span>
+          <div>
+            <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Balcão ou Envio</p>
+            <p class="font-body text-label-sm text-espresso-muted" data-design-text-token="label-sm">Combine pelo WhatsApp</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé simples -->
+  <footer class="max-w-6xl mx-auto w-full px-4 md:px-8 pt-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-espresso-border mt-6">
+    <p class="font-body text-label-sm text-espresso-muted" data-design-text-token="label-sm">
+      Ponto &amp; Papel — Papelaria &amp; Bordado Eletrônico
+    </p>
+    <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="font-label text-label-md text-on-whatsapp-container underline underline-offset-2" data-design-text-token="label-md">
+      Atendimento pelo WhatsApp
+    </a>
+  </footer>
+
+  <!-- Botão flutuante sempre visível no celular -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Falar no WhatsApp" class="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-whatsapp text-on-whatsapp shadow-lg font-label text-label-md hover:opacity-95 transition-opacity">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+    <span data-design-text-token="label-md">Fazer Pedido</span>
+  </a>
+
+  <script data-stitch-original-script="721dad056ba9ceac===../../images/photo_hero_studio.jpg|||1449ee93708aa714===../../images/photo_natal_editorial.jpg|||721dad056ba9ceac===../../images/photo_hero_studio.jpg|||dc815de9a44aff85===../../images/photo_patch_termocolante.jpg|||8aeee40c3bab6c4a===../../images/photo_bordado_toalha.jpg|||dc815de9a44aff85===../../images/photo_patch_termocolante.jpg|||8aeee40c3bab6c4a===../../images/photo_bordado_toalha.jpg">
+    (function () {
+      var themes = {
+        normal: {
+          bgClass: 'bg-facade-normal',
+          btnClass: 'bg-sage text-on-sage',
+          badgeText: 'Atendimento direto',
+          heroTitle: 'Impressão e bordado com preço na hora.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrDuG7IqFUB8_CVVmTtwM2V0eiwtynZuNRdY1NyiOleLocKl5UTSwPYVxKxSjCiyZJXXlIZfiThoSalHNKb2GCk9wdGb79cwXLqvoc2EayM-t8cZiGMWDVucKHghGXq2rS6PNjmV8ZeKDvRsKdnynmVjGqdqLR_M7BWNgCANG8b4hR5WA0QX1RQzwkjVqucYP6t4lhGHuCaJUAmbCP6g_S2Qb_ZmuCTaFF16khgqKF13QiHolYQPF4qwLgc6WQ'
+        },
+        natal: {
+          bgClass: 'bg-winter-ice',
+          btnClass: 'bg-winter-ribbon text-on-winter-ribbon',
+          badgeText: 'Edição de Natal',
+          heroTitle: 'Presentes bordados e impressões de Natal.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrDbkgVkIE_aDjTzSOrbfwAbTG7Bt96AWXcpyodyci9pxslKozOVVYdGaB0z5U8Rx9ck4v91iQgKv2WbRE1eyu2JdTIt_ZCHgzVhbgS6Mgj6kVN2v3ynB_AvECs7PZ9K92iOrN2GIvWs3Zwj5HufQH0emH-22kLmoBalTrDfP3pMJeuyr63LwF4eqIzfNL70-1epWeqm_TscMm7DtTQhA-9ChmeqDQxEJCjHrx7niQM_y2uvHkR20RT7oNR8s1TgqBs'
+        },
+        pascoa: {
+          bgClass: 'bg-pascoa-bg',
+          btnClass: 'bg-pascoa-accent text-on-pascoa-accent',
+          badgeText: 'Especial de Páscoa',
+          heroTitle: 'Tags, cartões e toalhinhas de Páscoa.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrDuG7IqFUB8_CVVmTtwM2V0eiwtynZuNRdY1NyiOleLocKl5UTSwPYVxKxSjCiyZJXXlIZfiThoSalHNKb2GCk9wdGb79cwXLqvoc2EayM-t8cZiGMWDVucKHghGXq2rS6PNjmV8ZeKDvRsKdnynmVjGqdqLR_M7BWNgCANG8b4hR5WA0QX1RQzwkjVqucYP6t4lhGHuCaJUAmbCP6g_S2Qb_ZmuCTaFF16khgqKF13QiHolYQPF4qwLgc6WQ'
+        },
+        carnaval: {
+          bgClass: 'bg-carnaval-bg',
+          btnClass: 'bg-carnaval-accent text-on-carnaval-accent',
+          badgeText: 'Edição de Carnaval',
+          heroTitle: 'Patches termocolantes e abadás bordados.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrD6YV2qE6QLhM7siiR7RfDa--Foggok9KQCouu_CkPolOPNXzQeS3oTaU2OqxyNscbC16u2LyIYTV_fJj4yS6vKZgi70fmkU7cwNsgmHMzCJ7uou3IsyplDXMMauFsnlispBMsKDB2ClfOhzoyhmTtG9oPPg2qJWnNE5I2cUcIAWUXOoI0EbPYYRN-TeYNgWmpXmQdjpk2wppkki7OAlGJvrVcpuYPUdROTLMaIPOUZi3RDE9_bK0DvvmObJYbgVYjEu8E'
+        },
+        maes: {
+          bgClass: 'bg-maes-bg',
+          btnClass: 'bg-maes-accent text-on-maes-accent',
+          badgeText: 'Dia das Mães',
+          heroTitle: 'Toalhas bordadas e fotos para o Dia das Mães.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrAPrzJzf8X_BZpIkLmUwnSClH-vjY3eXi0lSK9YZNS2vCxY201k-GPQ-_ZyHMMKM1x1C8KjiOVNFstPBFIPS4OXyJLBzWbxOypYljdond_A_BKfbBchk0XxRtdxl3ouJB6YKVfP-90sE6WDpFT6ojgRFKsxSt0ZA2xK7VMim8wvKQWTCqhbT8mTqU6qY-9iOKVuRXMq3LEsVlAl6SKJVFVA7d8X1nYobzteg61WJ4tCokGePV_5rxDeiH2CTCG1UA'
+        },
+        criancas: {
+          bgClass: 'bg-criancas-bg',
+          btnClass: 'bg-criancas-accent text-on-criancas-accent',
+          badgeText: 'Dia das Crianças',
+          heroTitle: 'Patches divertidos e kits personalizados.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrD6YV2qE6QLhM7siiR7RfDa--Foggok9KQCouu_CkPolOPNXzQeS3oTaU2OqxyNscbC16u2LyIYTV_fJj4yS6vKZgi70fmkU7cwNsgmHMzCJ7uou3IsyplDXMMauFsnlispBMsKDB2ClfOhzoyhmTtG9oPPg2qJWnNE5I2cUcIAWUXOoI0EbPYYRN-TeYNgWmpXmQdjpk2wppkki7OAlGJvrVcpuYPUdROTLMaIPOUZi3RDE9_bK0DvvmObJYbgVYjEu8E'
+        },
+        aulas: {
+          bgClass: 'bg-aulas-bg',
+          btnClass: 'bg-aulas-accent text-on-aulas-accent',
+          badgeText: 'Volta às Aulas',
+          heroTitle: 'Nome em uniformes, toalhas e apostilas.',
+          heroPhoto: 'https://lh3.googleusercontent.com/aida/ALJJyrAPrzJzf8X_BZpIkLmUwnSClH-vjY3eXi0lSK9YZNS2vCxY201k-GPQ-_ZyHMMKM1x1C8KjiOVNFstPBFIPS4OXyJLBzWbxOypYljdond_A_BKfbBchk0XxRtdxl3ouJB6YKVfP-90sE6WDpFT6ojgRFKsxSt0ZA2xK7VMim8wvKQWTCqhbT8mTqU6qY-9iOKVuRXMq3LEsVlAl6SKJVFVA7d8X1nYobzteg61WJ4tCokGePV_5rxDeiH2CTCG1UA'
+        }
+      };
+
+      var allBg = ['bg-facade-normal', 'bg-winter-ice', 'bg-pascoa-bg', 'bg-carnaval-bg', 'bg-maes-bg', 'bg-criancas-bg', 'bg-aulas-bg'];
+      var allActiveBtn = [
+        'bg-sage', 'text-on-sage',
+        'bg-winter-ribbon', 'text-on-winter-ribbon',
+        'bg-pascoa-accent', 'text-on-pascoa-accent',
+        'bg-carnaval-accent', 'text-on-carnaval-accent',
+        'bg-maes-accent', 'text-on-maes-accent',
+        'bg-criancas-accent', 'text-on-criancas-accent',
+        'bg-aulas-accent', 'text-on-aulas-accent'
+      ];
+
+      var body = document.getElementById('page-body');
+      var badge = document.getElementById('season-badge');
+      var heroTitle = document.getElementById('hero-title');
+      var heroPhoto = document.getElementById('hero-photo');
+      var themeBtns = document.querySelectorAll('.theme-btn');
+
+      // Carrossel da imagem de destaque
+      var slides = document.querySelectorAll('.hero-slide');
+      var dots = document.querySelectorAll('.carousel-dot');
+      var prevBtn = document.getElementById('carousel-prev');
+      var nextBtn = document.getElementById('carousel-next');
+      var heroCard = document.getElementById('hero-card');
+      var currentSlide = 0;
+      var autoTimer = null;
+
+      function goToSlide(index) {
+        if (!slides.length) return;
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          if (i === currentSlide) {
+            slide.classList.remove('opacity-0');
+            slide.classList.add('opacity-100');
+          } else {
+            slide.classList.remove('opacity-100');
+            slide.classList.add('opacity-0');
+          }
+        });
+        dots.forEach(function (dot, i) {
+          if (i === currentSlide) {
+            dot.setAttribute('aria-selected', 'true');
+            dot.classList.remove('w-1.5', 'bg-white/50');
+            dot.classList.add('w-5', 'bg-white');
+          } else {
+            dot.setAttribute('aria-selected', 'false');
+            dot.classList.remove('w-5', 'bg-white');
+            dot.classList.add('w-1.5', 'bg-white/50');
+          }
+        });
+      }
+
+      function startAutoPlay() {
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = setInterval(function () { goToSlide(currentSlide + 1); }, 4500);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          goToSlide(currentSlide - 1);
+          startAutoPlay();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          goToSlide(currentSlide + 1);
+          startAutoPlay();
+        });
+      }
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var idx = parseInt(dot.getAttribute('data-slide'), 10);
+          goToSlide(idx);
+          startAutoPlay();
+        });
+      });
+
+      var touchStartX = 0;
+      if (heroCard) {
+        heroCard.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        heroCard.addEventListener('touchend', function (e) {
+          var diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 40) {
+            goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+            startAutoPlay();
+          }
+        }, { passive: true });
+      }
+      startAutoPlay();
+
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-theme');
+          var t = themes[key] || themes.normal;
+
+          allBg.forEach(function (c) { body.classList.remove(c); });
+          body.classList.add(t.bgClass);
+
+          badge.textContent = t.badgeText;
+          heroTitle.textContent = t.heroTitle;
+          heroPhoto.src = t.heroPhoto;
+          goToSlide(0);
+          startAutoPlay();
+
+          themeBtns.forEach(function (b) {
+            allActiveBtn.forEach(function (c) { b.classList.remove(c); });
+            b.classList.add('bg-facade-card', 'text-espresso', 'border', 'border-espresso-border');
+          });
+
+          btn.classList.remove('bg-facade-card', 'text-espresso', 'border', 'border-espresso-border');
+          t.btnClass.split(' ').forEach(function (c) { btn.classList.add(c); });
+        });
+      });
+
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.service-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-espresso', 'text-facade-card');
+            b.classList.add('bg-facade-card', 'text-espresso', 'border', 'border-espresso-border');
+          });
+
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('bg-facade-card', 'text-espresso', 'border', 'border-espresso-border');
+          btn.classList.add('bg-espresso', 'text-facade-card');
+
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (filter === 'todos' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

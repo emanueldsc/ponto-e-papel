@@ -1,0 +1,74 @@
+<div
+  class="min-h-screen text-espresso font-body pb-24 transition-colors duration-300"
+  [class]="activeTheme().bgClass"
+>
+  <app-site-header
+    [themes]="themes"
+    [activeThemeKey]="activeThemeKey()"
+    (themeChange)="onThemeChange($event)"
+  />
+
+  <main class="w-full flex flex-col">
+    <app-hero-carousel
+      [baseSlides]="baseSlides"
+      [activeTheme]="activeTheme()"
+    />
+
+    <app-services-grid [services]="services" />
+
+    <section class="max-w-6xl mx-auto w-full px-4 md:px-8 pt-6">
+      <div
+        class="bg-facade-card border border-espresso-border rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3"
+      >
+        @for (item of highlights; track item.title) {
+          <div class="flex items-center gap-2.5">
+            <mat-icon
+              aria-hidden="true"
+              class="!text-[20px] !w-[20px] !h-[20px] leading-none text-sage shrink-0"
+              >{{ item.icon }}</mat-icon
+            >
+            <div>
+              <p class="font-label text-label-md text-espresso">
+                {{ item.title }}
+              </p>
+              <p class="font-body text-label-sm text-espresso-muted">
+                {{ item.subtitle }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer
+    class="max-w-6xl mx-auto w-full px-4 md:px-8 pt-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-espresso-border mt-6"
+  >
+    <p class="font-body text-label-sm text-espresso-muted">
+      Ponto &amp; Papel — Papelaria &amp; Bordado Eletrônico
+    </p>
+    <a
+      [href]="whatsappGeneralHref"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-label text-label-md text-on-whatsapp-container underline underline-offset-2"
+    >
+      Atendimento pelo WhatsApp
+    </a>
+  </footer>
+
+  <a
+    [href]="whatsappOrderHref"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-whatsapp text-on-whatsapp shadow-lg font-label text-label-md hover:opacity-95 transition-opacity whitespace-nowrap"
+  >
+    <mat-icon
+      aria-hidden="true"
+      class="!text-[20px] !w-[20px] !h-[20px] leading-none"
+      >chat</mat-icon
+    >
+    <span>Fazer Pedido</span>
+  </a>
+</div>
