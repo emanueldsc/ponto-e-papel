@@ -57,12 +57,12 @@ export function buildWhatsappUrl(message?: string): string {
 }
 
 export const IMAGES = {
-  heroStudio: '/images/hero_studio_1798632470050.jpg',
-  bordadoToalha: '/images/bordado_toalha_1798632470564.jpg',
-  impressaoFotos: '/images/impressao_fotos_1798632470254.jpg',
-  patchTermocolante: '/images/patch_termocolante_1798632472570.jpg',
-  cartoesLivretos: '/images/cartoes_livretos_1798632472770.jpg',
-  natalEditorial: '/images/natal_editorial_1798632471150.jpg',
+  heroStudio: 'images/hero_studio_1798632470050.jpg',
+  bordadoToalha: 'images/bordado_toalha_1798632470564.jpg',
+  impressaoFotos: 'images/impressao_fotos_1798632470254.jpg',
+  patchTermocolante: 'images/patch_termocolante_1798632472570.jpg',
+  cartoesLivretos: 'images/cartoes_livretos_1798632472770.jpg',
+  natalEditorial: 'images/natal_editorial_1798632471150.jpg',
 } as const;
 
 export const SEASONAL_THEMES: SeasonalTheme[] = [
