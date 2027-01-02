@@ -1,3 +1,5 @@
+import {SITE_CONFIG} from './site-config';
+
 export type SeasonalThemeKey =
   | 'normal'
   | 'natal'
@@ -13,7 +15,7 @@ export interface SeasonalTheme {
   key: SeasonalThemeKey;
   label: string;
   bgClass: string;
-  activeBtnClass: string;
+  badgeClass: string;
   badgeText: string;
   heroTitle: string;
   heroSubtitle: string;
@@ -26,13 +28,17 @@ export interface HeroSlide {
   alt: string;
 }
 
-export interface ServiceItem {
+interface ServicePrice {
+  priceLabel: string;
+  priceValue: string;
+}
+
+export interface ServiceItem extends ServicePrice {
   id: string;
   category: Exclude<ServiceCategory, 'todos'>;
   title: string;
   description: string;
-  priceLabel: string;
-  priceValue: string;
+  additionalPrices?: ServicePrice[];
   priceUnit?: string;
   image: string;
   imageAlt: string;
@@ -46,7 +52,7 @@ export interface InfoHighlight {
   subtitle: string;
 }
 
-export const WHATSAPP_NUMBER = '5511999999999';
+export const WHATSAPP_NUMBER = SITE_CONFIG.contato.whatsapp;
 
 export function buildWhatsappUrl(message?: string): string {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
@@ -70,7 +76,7 @@ export const SEASONAL_THEMES: SeasonalTheme[] = [
     key: 'normal',
     label: 'Normal',
     bgClass: 'bg-facade-normal',
-    activeBtnClass: 'bg-sage text-on-sage border border-sage',
+    badgeClass: 'bg-sage text-on-sage border border-sage',
     badgeText: 'Atendimento direto',
     heroTitle: 'Impressão e bordado com preço na hora.',
     heroSubtitle:
@@ -82,7 +88,7 @@ export const SEASONAL_THEMES: SeasonalTheme[] = [
     key: 'natal',
     label: 'Natal',
     bgClass: 'bg-winter-ice',
-    activeBtnClass:
+    badgeClass:
       'bg-winter-ribbon text-on-winter-ribbon border border-winter-ribbon',
     badgeText: 'Edição de Natal',
     heroTitle: 'Presentes bordados e impressões de Natal.',
@@ -95,33 +101,33 @@ export const SEASONAL_THEMES: SeasonalTheme[] = [
     key: 'pascoa',
     label: 'Páscoa',
     bgClass: 'bg-pascoa-bg',
-    activeBtnClass:
+    badgeClass:
       'bg-pascoa-accent text-on-pascoa-accent border border-pascoa-accent',
     badgeText: 'Especial de Páscoa',
     heroTitle: 'Tags, cartões e toalhinhas de Páscoa.',
     heroSubtitle:
       'Escolha o serviço abaixo e envie sua foto, arquivo ou nome direto pelo WhatsApp.',
     heroPhoto: IMAGES.heroStudio,
-    heroAlt: 'Mesa de papelaria com cartões e amostras de Páscoa',
+    heroAlt: 'Mesa do ateliê com linhas, papéis e máquina de costura',
   },
   {
     key: 'carnaval',
     label: 'Carnaval',
     bgClass: 'bg-carnaval-bg',
-    activeBtnClass:
+    badgeClass:
       'bg-carnaval-accent text-on-carnaval-accent border border-carnaval-accent',
     badgeText: 'Edição de Carnaval',
     heroTitle: 'Patches termocolantes e abadás bordados.',
     heroSubtitle:
       'Escolha o serviço abaixo e envie sua foto, arquivo ou nome direto pelo WhatsApp.',
     heroPhoto: IMAGES.patchTermocolante,
-    heroAlt: 'Patches de bordado termocolante vibrantes para Carnaval',
+    heroAlt: 'Emblemas bordados sobre uma mesa de trabalho',
   },
   {
     key: 'maes',
     label: 'Dia das Mães',
     bgClass: 'bg-maes-bg',
-    activeBtnClass:
+    badgeClass:
       'bg-maes-accent text-on-maes-accent border border-maes-accent',
     badgeText: 'Dia das Mães',
     heroTitle: 'Toalhas bordadas e fotos para o Dia das Mães.',
@@ -134,7 +140,7 @@ export const SEASONAL_THEMES: SeasonalTheme[] = [
     key: 'criancas',
     label: 'Dia das Crianças',
     bgClass: 'bg-criancas-bg',
-    activeBtnClass:
+    badgeClass:
       'bg-criancas-accent text-on-criancas-accent border border-criancas-accent',
     badgeText: 'Dia das Crianças',
     heroTitle: 'Patches divertidos e kits personalizados.',
@@ -147,7 +153,7 @@ export const SEASONAL_THEMES: SeasonalTheme[] = [
     key: 'aulas',
     label: 'Volta às Aulas',
     bgClass: 'bg-aulas-bg',
-    activeBtnClass:
+    badgeClass:
       'bg-aulas-accent text-on-aulas-accent border border-aulas-accent',
     badgeText: 'Volta às Aulas',
     heroTitle: 'Nome em uniformes, toalhas e apostilas.',
@@ -177,15 +183,21 @@ export const BASE_HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
+const PRINT_PRICES_PER_PAGE = {
+  priceLabel: 'Preto e branco',
+  priceValue: 'R$ 0,50',
+  additionalPrices: [{priceLabel: 'Colorida', priceValue: 'R$ 1,00'}],
+  priceUnit: '/pág.',
+};
+
 export const SERVICES: ServiceItem[] = [
   {
     id: 'impressao-foto',
     category: 'impressao',
     title: 'Impressão de Foto',
-    description: '10×15 ou 15×21 em papel fotográfico alta definição.',
-    priceLabel: 'A partir de',
-    priceValue: 'R$ 3,50',
-    priceUnit: '/un.',
+    description: 'Impressão em papel fotográfico no formato A4.',
+    priceLabel: 'Por folha A4',
+    priceValue: 'R$ 5,00',
     image: IMAGES.impressaoFotos,
     imageAlt: 'Impressão fotográfica em papel brilho e fosco',
     whatsappText: 'Olá! Quero encomendar Impressão de Foto.',
@@ -194,11 +206,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'impressao-documento',
     category: 'impressao',
-    title: 'Impressão de Documento',
-    description: 'PDF, boletos, apostilas e provas em sulfite 75g ou 90g.',
-    priceLabel: 'P&B / Colorida',
-    priceValue: 'R$ 0,80',
-    priceUnit: '/pág.',
+    title: 'Impressão Comum',
+    description: 'Documentos, boletos e apostilas em papel branco ou rústico.',
+    ...PRINT_PRICES_PER_PAGE,
     image: IMAGES.cartoesLivretos,
     imageAlt: 'Impressão de documentos coloridos e preto e branco',
     whatsappText: 'Olá! Preciso imprimir documentos.',
@@ -208,11 +218,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'livreto',
     category: 'impressao',
     title: 'Livreto',
-    description:
-      'Catálogos, manuais e livrinhos dobrados com grampo central.',
-    priceLabel: 'A partir de',
-    priceValue: 'R$ 18,00',
-    priceUnit: '/un.',
+    description: 'Até 20 folhas (80 páginas), com dobra e grampo central.',
+    ...PRINT_PRICES_PER_PAGE,
     image: IMAGES.cartoesLivretos,
     imageAlt: 'Livreto grampeado com capa personalizada',
     whatsappText: 'Olá! Quero um orçamento de Livreto.',

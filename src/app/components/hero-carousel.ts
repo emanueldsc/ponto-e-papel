@@ -12,10 +12,12 @@ import {
 } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {HeroSlide, SeasonalTheme, buildWhatsappUrl} from '../data/catalog';
+import {ThemeOverlay} from './theme-overlay';
+import {SITE_CONFIG} from '../data/site-config';
 
 @Component({
   selector: 'app-hero-carousel',
-  imports: [MatIconModule],
+  imports: [MatIconModule, ThemeOverlay],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(touchstart)': 'onTouchStart($event)',
@@ -35,13 +37,13 @@ import {HeroSlide, SeasonalTheme, buildWhatsappUrl} from '../data/catalog';
               [alt]="slide.alt"
               referrerpolicy="no-referrer"
               (error)="markSlideFailed($index)"
-              class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+              class="absolute inset-0 w-full h-full object-cover motion-safe:transition-opacity motion-safe:duration-500"
               [class.opacity-100]="currentSlide() === $index"
               [class.opacity-0]="currentSlide() !== $index"
             />
           } @else {
             <div
-              class="absolute inset-0 bg-gradient-to-br from-espresso via-espresso-muted to-sage transition-opacity duration-500"
+              class="absolute inset-0 bg-gradient-to-br from-espresso via-espresso-muted to-sage motion-safe:transition-opacity motion-safe:duration-500"
               [class.opacity-100]="currentSlide() === $index"
               [class.opacity-0]="currentSlide() !== $index"
               aria-hidden="true"
@@ -54,6 +56,10 @@ import {HeroSlide, SeasonalTheme, buildWhatsappUrl} from '../data/catalog';
         class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"
         aria-hidden="true"
       ></div>
+
+      @if (effects() && activeTheme().key !== 'normal') {
+        <app-theme-overlay [theme]="activeTheme().key" />
+      }
 
       <button
         type="button"
@@ -82,12 +88,12 @@ import {HeroSlide, SeasonalTheme, buildWhatsappUrl} from '../data/catalog';
       </button>
 
       <div
-        class="relative z-10 max-w-6xl mx-auto w-full px-4 md:px-8 py-6 md:py-9 lg:py-12 flex flex-col gap-3 lg:gap-3.5"
+        class="relative z-10 max-w-6xl mx-auto w-full px-4 pt-20 pb-6 md:px-20 md:pt-28 md:pb-9 xl:px-8 lg:pb-12 flex flex-col gap-3 lg:gap-3.5"
       >
         <div class="flex items-center justify-between gap-3">
           <span
             class="inline-flex items-center px-2.5 py-0.5 md:px-3 md:py-1 rounded-full font-label text-label-sm transition-colors"
-            [class]="activeTheme().activeBtnClass"
+            [class]="activeTheme().badgeClass"
           >
             {{ activeTheme().badgeText }}
           </span>
@@ -146,6 +152,7 @@ import {HeroSlide, SeasonalTheme, buildWhatsappUrl} from '../data/catalog';
 })
 export class HeroCarousel {
   readonly baseSlides = input.required<HeroSlide[]>();
+  readonly effects = input(true);
   readonly activeTheme = input.required<SeasonalTheme>();
 
   protected readonly currentSlide = signal(0);
@@ -153,22 +160,28 @@ export class HeroCarousel {
 
   protected readonly slides = computed<HeroSlide[]>(() => {
     const theme = this.activeTheme();
-    const list = this.baseSlides();
-    return list.map((slide, index) =>
-      index === 0 ? {src: theme.heroPhoto, alt: theme.heroAlt} : slide,
-    );
+    const base = this.baseSlides();
+    // Se a foto já está na sequência, troque sua posição com a da capa.
+    return base.map((slide, index) => {
+      if (index === 0) return {src: theme.heroPhoto, alt: theme.heroAlt};
+      return slide.src === theme.heroPhoto ? base[0] : slide;
+    });
   });
 
-  protected readonly whatsappHref = buildWhatsappUrl(
-    'Olá! Gostaria de fazer um pedido.',
-  );
+  protected readonly whatsappHref = buildWhatsappUrl(SITE_CONFIG.mensagens.carrossel);
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly reducedMotion = isPlatformBrowser(this.platformId)
+    ? window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    : undefined;
   private autoTimer: ReturnType<typeof setInterval> | null = null;
   private touchStartX = 0;
 
   constructor() {
+    const onMotionChange = () => this.restartAutoPlay();
+    this.reducedMotion?.addEventListener('change', onMotionChange);
+
     effect(() => {
       // Reset carousel to slide 0 whenever the seasonal theme changes
       const activeKey = this.activeTheme().key;
@@ -180,6 +193,7 @@ export class HeroCarousel {
     });
 
     this.destroyRef.onDestroy(() => {
+      this.reducedMotion?.removeEventListener('change', onMotionChange);
       this.clearAutoPlay();
     });
   }
@@ -238,7 +252,7 @@ export class HeroCarousel {
 
   private restartAutoPlay(): void {
     this.clearAutoPlay();
-    if (!isPlatformBrowser(this.platformId)) {
+    if (!isPlatformBrowser(this.platformId) || this.reducedMotion?.matches) {
       return;
     }
     this.autoTimer = setInterval(() => {

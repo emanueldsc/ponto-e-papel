@@ -1,0 +1,42 @@
+{
+  "empresa": {
+    "nome": "Ponto & Papel",
+    "subtitulo": "Papelaria & Bordado Eletrônico",
+    "subtituloCurto": "Papelaria & Bordado",
+    "autor": null
+  },
+  "logo": {
+    "imagem": null,
+    "textoAlternativo": null
+  },
+  "contato": {
+    "whatsapp": "5585987469307",
+    "email": null
+  },
+  "endereco": {
+    "exibir": false,
+    "logradouro": null,
+    "numero": null,
+    "complemento": null,
+    "bairro": null,
+    "cidade": null,
+    "estado": null,
+    "cep": null
+  },
+  "mensagens": {
+    "cabecalho": "Olá! Vim pelo site e quero fazer um pedido.",
+    "carrossel": "Olá! Gostaria de fazer um pedido.",
+    "botaoFlutuante": "Olá! Quero fazer um pedido."
+  },
+  "seo": {
+    "titulo": null,
+    "descricao": "Papelaria e Bordado Eletrônico com vitrine sazonal, tabela de preços direta e pedido rápido pelo WhatsApp."
+  },
+  "secoes": {
+    "servicos": {
+      "ativa": true,
+      "titulo": "Serviços e Preços",
+      "subtitulo": "Toque em Pedir para chamar direto no WhatsApp."
+    }
+  }
+}

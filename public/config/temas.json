@@ -1,0 +1,50 @@
+{
+  "temaPadrao": "normal",
+  "fusoHorario": "America/Fortaleza",
+  "temaManual": null,
+  "efeitos": true,
+  "campanhas": [
+    {
+      "tema": "aulas",
+      "inicio": "2027-01-05",
+      "fim": "2027-02-05",
+      "ativo": true,
+      "prioridade": 10
+    },
+    {
+      "tema": "carnaval",
+      "inicio": "2027-02-01",
+      "fim": "2027-02-10",
+      "ativo": true,
+      "prioridade": 20
+    },
+    {
+      "tema": "pascoa",
+      "inicio": "2027-03-15",
+      "fim": "2027-03-28",
+      "ativo": true,
+      "prioridade": 10
+    },
+    {
+      "tema": "maes",
+      "inicio": "2027-04-26",
+      "fim": "2027-05-09",
+      "ativo": true,
+      "prioridade": 10
+    },
+    {
+      "tema": "criancas",
+      "inicio": "2027-10-01",
+      "fim": "2027-10-12",
+      "ativo": true,
+      "prioridade": 10
+    },
+    {
+      "tema": "natal",
+      "inicio": "2027-12-01",
+      "fim": "2027-12-25",
+      "ativo": true,
+      "prioridade": 10
+    }
+  ]
+}

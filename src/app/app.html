@@ -1,20 +1,19 @@
 <div
-  class="min-h-screen text-espresso font-body pb-24 transition-colors duration-300"
-  [class]="activeTheme().bgClass"
+  class="min-h-screen text-espresso font-body pb-24 motion-safe:transition-colors motion-safe:duration-300"
+  [class]="scheduler.theme().bgClass"
 >
-  <app-site-header
-    [themes]="themes"
-    [activeThemeKey]="activeThemeKey()"
-    (themeChange)="onThemeChange($event)"
-  />
+  <app-site-header />
 
   <main class="w-full flex flex-col">
     <app-hero-carousel
       [baseSlides]="baseSlides"
-      [activeTheme]="activeTheme()"
+      [activeTheme]="scheduler.theme()"
+      [effects]="scheduler.effects()"
     />
 
-    <app-services-grid [services]="services" />
+    @if (config.secoes.servicos.ativa) {
+      <app-services-grid [services]="services" />
+    }
 
     <section class="max-w-6xl mx-auto w-full px-4 md:px-8 pt-6">
       <div
@@ -44,14 +43,28 @@
   <footer
     class="max-w-6xl mx-auto w-full px-4 md:px-8 pt-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-espresso-border mt-6"
   >
-    <p class="font-body text-label-sm text-espresso-muted">
-      Ponto &amp; Papel — Papelaria &amp; Bordado Eletrônico
-    </p>
+    <div class="min-w-0 flex flex-col gap-1 font-body text-label-sm text-espresso-muted wrap-anywhere">
+      <p>
+        {{ config.empresa.nome }}
+        @if (config.empresa.subtitulo) {
+          — {{ config.empresa.subtitulo }}
+        }
+      </p>
+      @if (config.endereco) {
+        <address class="not-italic">{{ config.endereco }}</address>
+      }
+      @if (config.contato.email) {
+        <a
+          class="self-start max-w-full text-on-whatsapp-container underline underline-offset-2"
+          [href]="'mailto:' + config.contato.email"
+        >{{ config.contato.email }}</a>
+      }
+    </div>
     <a
       [href]="whatsappGeneralHref"
       target="_blank"
       rel="noopener noreferrer"
-      class="font-label text-label-md text-on-whatsapp-container underline underline-offset-2"
+      class="shrink-0 font-label text-label-md text-on-whatsapp-container underline underline-offset-2"
     >
       Atendimento pelo WhatsApp
     </a>

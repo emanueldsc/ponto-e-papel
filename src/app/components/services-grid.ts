@@ -6,6 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
+import {SITE_CONFIG} from '../data/site-config';
 import {
   ServiceCategory,
   ServiceItem,
@@ -26,20 +27,22 @@ interface FilterOption {
       <div
         class="max-w-6xl mx-auto w-full px-4 md:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
       >
-        <div>
+        <div class="min-w-0 wrap-anywhere">
           <h2
             id="sec-precos"
             class="font-headline text-headline-lg-mobile lg:text-headline-lg text-espresso"
           >
-            Serviços e Preços
+            {{ section.titulo }}
           </h2>
-          <p class="font-body text-body-md text-espresso-muted">
-            Toque em Pedir para chamar direto no WhatsApp.
-          </p>
+          @if (section.subtitulo) {
+            <p class="font-body text-body-md text-espresso-muted">
+              {{ section.subtitulo }}
+            </p>
+          }
         </div>
 
         <div
-          class="flex items-center gap-2 overflow-x-auto no-scrollbar"
+          class="flex shrink-0 items-center gap-2 overflow-x-auto no-scrollbar"
           role="tablist"
           aria-label="Filtrar serviços"
         >
@@ -104,19 +107,19 @@ interface FilterOption {
               </div>
 
               <div class="flex items-end justify-between gap-3">
-                <div>
-                  <span class="block font-label text-label-sm text-white/80">
-                    {{ service.priceLabel }}
-                  </span>
-                  <span class="font-title text-title-lg text-white tabular-nums">
-                    {{ service.priceValue }}
-                    @if (service.priceUnit) {
-                      <span class="font-body text-label-sm text-white/80">
-                        {{ service.priceUnit }}
-                      </span>
-                    }
-                  </span>
-                </div>
+                <dl class="flex flex-wrap gap-x-4 gap-y-1">
+                  @for (price of service.prices; track price.priceLabel) {
+                    <div>
+                      <dt class="font-label text-label-sm text-white/90">{{ price.priceLabel }}</dt>
+                      <dd class="font-title text-title-lg text-white tabular-nums whitespace-nowrap">
+                        {{ price.priceValue }}
+                        @if (service.priceUnit) {
+                          <span class="font-body text-label-sm text-white/90">{{ service.priceUnit }}</span>
+                        }
+                      </dd>
+                    </div>
+                  }
+                </dl>
 
                 <a
                   [href]="getWhatsappUrl(service.whatsappText)"
@@ -141,6 +144,7 @@ interface FilterOption {
 })
 export class ServicesGrid {
   readonly services = input.required<ServiceItem[]>();
+  protected readonly section = SITE_CONFIG.secoes.servicos;
 
   protected readonly activeFilter = signal<ServiceCategory>('todos');
   protected readonly failedImages = signal<Set<string>>(new Set());
@@ -151,13 +155,11 @@ export class ServicesGrid {
     {key: 'bordado', label: 'Bordado'},
   ]);
 
-  protected readonly filteredServices = computed<ServiceItem[]>(() => {
+  protected readonly filteredServices = computed(() => {
     const filter = this.activeFilter();
-    const list = this.services();
-    if (filter === 'todos') {
-      return list;
-    }
-    return list.filter((item) => item.category === filter);
+    return this.services()
+      .filter(item => filter === 'todos' || item.category === filter)
+      .map(item => ({...item, prices: [item, ...(item.additionalPrices ?? [])]}));
   });
 
   protected getWhatsappUrl(text: string): string {

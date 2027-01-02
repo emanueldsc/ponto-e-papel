@@ -1,10 +1,7 @@
-import {ChangeDetectionStrategy, Component, input, output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
-import {
-  SeasonalTheme,
-  SeasonalThemeKey,
-  buildWhatsappUrl,
-} from '../data/catalog';
+import {buildWhatsappUrl} from '../data/catalog';
+import {SITE_CONFIG} from '../data/site-config';
 
 @Component({
   selector: 'app-site-header',
@@ -15,14 +12,25 @@ import {
       <div
         class="max-w-6xl mx-auto px-4 md:px-8 py-3 md:py-3.5 flex items-center justify-between gap-3 md:gap-4"
       >
-        <div class="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
-          <p class="font-display text-title-lg text-espresso leading-tight whitespace-nowrap shrink-0">
-            Ponto &amp; Papel
-          </p>
-          <p class="font-body text-label-sm text-espresso-muted whitespace-nowrap">
-            <span class="sm:hidden">Papelaria &amp; Bordado</span>
-            <span class="hidden sm:inline">Papelaria &amp; Bordado Eletrônico</span>
-          </p>
+        <div class="min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-3 wrap-anywhere">
+          @if (logo.imagem && !logoFailed()) {
+            <img
+              [src]="logo.imagem"
+              [alt]="logo.textoAlternativo"
+              (error)="logoFailed.set(true)"
+              class="h-10 w-auto max-w-full self-start mb-1 sm:mb-0 sm:h-12 sm:max-w-44 sm:self-center object-contain object-left"
+            />
+          } @else {
+            <p class="font-display text-title-lg text-espresso leading-tight">
+              {{ empresa.nome }}
+            </p>
+          }
+          @if (empresa.subtituloCurto || empresa.subtitulo) {
+            <p class="font-body text-label-sm text-espresso-muted">
+              <span class="sm:hidden">{{ empresa.subtituloCurto }}</span>
+              <span class="hidden sm:inline">{{ empresa.subtitulo }}</span>
+            </p>
+          }
         </div>
 
         <a
@@ -39,40 +47,12 @@ import {
           <span>WhatsApp</span>
         </a>
       </div>
-
-      <nav
-        aria-label="Temas sazonais"
-        class="border-t border-espresso-border bg-facade-soft"
-      >
-        <div
-          class="max-w-6xl mx-auto px-4 md:px-8 py-2 md:py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar"
-        >
-          @for (theme of themes(); track theme.key) {
-            <button
-              type="button"
-              (click)="themeChange.emit(theme.key)"
-              [attr.aria-pressed]="activeThemeKey() === theme.key"
-              class="shrink-0 px-3 md:px-3.5 py-1 rounded-full font-label text-label-sm transition-colors whitespace-nowrap"
-              [class]="
-                activeThemeKey() === theme.key
-                  ? theme.activeBtnClass
-                  : 'bg-facade-card text-espresso border border-espresso-border hover:bg-facade-normal'
-              "
-            >
-              {{ theme.label }}
-            </button>
-          }
-        </div>
-      </nav>
     </header>
   `,
 })
 export class SiteHeader {
-  readonly themes = input.required<SeasonalTheme[]>();
-  readonly activeThemeKey = input.required<SeasonalThemeKey>();
-  readonly themeChange = output<SeasonalThemeKey>();
-
-  protected readonly whatsappHref = buildWhatsappUrl(
-    'Olá! Vim pelo site e quero fazer um pedido.',
-  );
+  protected readonly empresa = SITE_CONFIG.empresa;
+  protected readonly logo = SITE_CONFIG.logo;
+  protected readonly logoFailed = signal(false);
+  protected readonly whatsappHref = buildWhatsappUrl(SITE_CONFIG.mensagens.cabecalho);
 }
